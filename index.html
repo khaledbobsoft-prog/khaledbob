@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>خالد بوب - خدمات الكمبيوتر والموبايل</title>
+
+  <!-- مكتبة Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-papmQ6gX+g6+z+JrL2Y0oFJjV3W9V8rY7s0x1fOljbq2EnxXl7I3i3Gv4qQK8EvYjB0a0g2o7Wq6NQfYwyT5Kw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      background: #0f0c29;
+    }
+
+    /* Canvas الخلفية */
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -2;
+    }
+
+    /* صور الكمبيوتر والدش */
+    .bg-icons {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .bg-icons img {
+      position: absolute;
+      opacity: 0.08;
+      width: 120px;
+    }
+
+    .bg-icons img.pc { top: 20%; left: 10%; }
+    .bg-icons img.dish { top: 60%; right: 15%; }
+    .bg-icons img.phone { bottom: 15%; left: 40%; }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      margin: 0;
+      color: #d9ff00;
+      letter-spacing: 4px;
+      text-shadow:
+        2px 2px 0 #000,
+        4px 4px 0 #444,
+        6px 6px 0 #222,
+        8px 8px 15px rgba(255,215,0,0.9);
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 2px 2px 5px rgba(255,215,0,0.3); }
+      to   { text-shadow: 4px 4px 25px rgba(255,215,0,1); }
+    }
+
+    header p {
+      font-size: 1.4rem;
+      margin-top: 10px;
+      color: #eee;
+    }
+
+    /* ناف بار مصفوفة بالأيقونات بجانب الكلمات */
+    nav {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.25s, color 0.25s, transform 0.15s;
+    }
+
+    nav a i {
+      color: #1088eb;
+      font-size: 1.2rem;
+    }
+
+    nav a:hover {
+      color: #4201f5;
+      background: rgba(255,215,0,0.06);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 40px 20px;
+      margin: 30px auto;
+      max-width: 800px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+
+    .card:hover { transform: scale(1.03); }
+
+    .card h2 {
+      font-size: 2rem;
+      color: #FFD700;
+      margin-bottom: 16px;
+    }
+
+    .card p, .card li {
+      font-size: 1.1rem;
+      color: #ddd;
+      line-height: 1.8;
+    }
+
+    .card ul { list-style: none; padding: 0; }
+
+    .icons a {
+      display: inline-block;
+      margin: 15px;
+      font-size: 2.5rem;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .icons a:hover {
+      color: #7a06ff;
+      transform: scale(1.2);
+    }
+
+    footer {
+      background: rgba(77, 60, 7, 0.5);
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 1rem;
+    }
+
+    /* أيقونات التواصل داخل قسم التواصل */
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .contact-icons a {
+      color: #52ff02;
+      font-size: 3rem;
+      transition: transform 0.3s, color 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+
+    .contact-icons a i { pointer-events: none; }
+
+    .contact-icons a:hover {
+      color: #0a0a0a;
+      background: #FFD700;
+      transform: scale(1.08);
+    }
+
+    /* تجاوب بسيط */
+    @media (max-width: 520px) {
+      header h1 { font-size: 2.4rem; }
+      .contact-icons a { width: 56px; height: 56px; font-size: 2.4rem; }
+      .bg-icons img { width: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفية متحركة -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- صور شفافة -->
+  <div class="bg-icons">
+    <img class="pc" src="https://img.icons8.com/ios-filled/200/computer.png" alt="كمبيوتر">
+    <img class="dish" src="https://img.icons8.com/ios-filled/200/satellite-dish.png" alt="دش">
+    <img class="phone" src="https://img.icons8.com/ios-filled/200/smartphone.png" alt="موبايل">
+  </div>
+
+  <header>
+    <h1>خالد بوب</h1>
+    <p>لخدمات الكمبيوتر | سوفت وير الموبايل | صيانة الدش والستالايت</p>
+
+    <nav>
+      <a href="#about"><i class="fa-solid fa-user"></i>عني</a>
+      <a href="#services"><i class="fa-solid fa-tools"></i>الخدمات</a>
+      <a href="#contact"><i class="fa-solid fa-phone"></i>تواصل</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <div class="card">
+      <h2>عني</h2>
+      <p>أنا <strong>خالد بوب</strong>، متخصص في مجال الكمبيوتر وصيانة السوفت وير للموبايل والدش.
+      بخبرة سنين في المجال وقدرة على حل المشكلات بأسرع وقت، أقدم لك خدمة احترافية تضمن لك راحة البال وثقة كاملة.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="card">
+      <h2>الخدمات</h2>
+      <ul>
+        <li>🖥️ صيانة وإصلاح الكمبيوتر</li>
+        <li>📱 برمجة وسوفت وير الموبايل</li>
+        <li>📡 تركيب وصيانة الدش والستالايت</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <h2>تواصل معي</h2>
+      <p>📞 01068285828</p>
+
+      <!-- وضعت الأيقونات داخل div علشان الاستايل يشتغل مضبوط -->
+      <div class="contact-icons">
+       <!-- تأكد من تضمين مكتبة Font Awesome في <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- أيقونات التواصل -->
+<div class="social-icons">
+  <a href="https://www.facebook.com/khaledbobnew" target="_blank" aria-label="Facebook">
+    <i class="fa-brands fa-facebook-f"></i>
+  </a>
+  
+  <a href="https://wa.me/201068285828" target="_blank" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 خالد بوب</p>
+  </footer>
+
+  <!-- سكريبت الخلفية -->
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas(){
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+
+    let particles = [];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 3 + 1;
+        this.dx = (Math.random() - 0.5) * 1.5;
+        this.dy = (Math.random() - 0.5) * 1.5;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+        ctx.fillStyle = "rgba(255,255,255,0.7)";
+        ctx.fill();
+      }
+
+      update() {
+        this.x += this.dx;
+        this.y += this.dy;
+
+        if (this.x < 0 || this.x > canvas.width) this.dx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.dy *= -1;
+
+        this.draw();
+      }
+    }
+
+    function init() {
+      particles = [];
+      const count = Math.round((canvas.width * canvas.height) / (1200 * 1200) * 100); // كمّية متناسبة مع الشاشة
+      for (let i = 0; i < Math.max(40, count); i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p => p.update());
+    }
+
+    init();
+    animate();
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      init();
+    });
+  </script>
+</body>
+</html>
